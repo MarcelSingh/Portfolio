@@ -1,0 +1,1108 @@
+html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: url(./Pictuares/ar388k.webp) no-repeat center;
+  background-size: cover;
+  color: white;
+  font-family: sans-serif;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  /* font-family: "Orbitron", sans-serif; */
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* ============ spielfeld ================= */
+/* =========================== HandKarten =========================== */
+.hand .karte {
+  width: 100px;
+  height: 140px;
+  margin: 0 3px;
+}
+.hand {
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 0 38px rgba(210, 180, 140, 0.4),
+    inset 0 0 36px rgba(210, 180, 140, 0.15);
+  width: 800px;
+  align-items: center;
+  background-color: #000000a2;
+}
+.hand .karte:hover {
+  scale: 1.1;
+}
+
+/* ==================== ContextMenus =============================== */
+/* ==================== contextMenu in der Hand ==================== */
+#contextMenu-handCards {
+  position: absolute;
+  width: 180px;
+  background: linear-gradient(to bottom right, #3b2f24, #2e241c);
+  border: 2px solid #d2b48c;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(210, 180, 140, 0.4),
+    inset 0 0 6px rgba(210, 180, 140, 0.15);
+  display: none;
+  z-index: 9999;
+}
+
+#contextMenu-handCards ul {
+  list-style: none;
+  padding: 2px;
+  margin: 0;
+}
+
+#contextMenu-handCards li {
+  border-bottom: 1px solid rgba(255, 236, 200, 0.07);
+  color: #f5deb3;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-size: 0.5rem;
+  letter-spacing: 0.4px;
+  padding: 2px;
+}
+
+#contextMenu-handCards li:hover {
+  background-color: rgb(2, 2, 2);
+  color: #fff6dd;
+  box-shadow: inset 0 0 12px rgba(255, 222, 173, 0.2),
+    0 0 6px rgba(255, 222, 173, 0.1);
+  scale: 1.3;
+}
+/* ==================== contextMenu in der Hand ==================== */
+/* ==================== auf dem Feld ==================== */
+#contextMenu-fieldCards {
+  position: absolute;
+  width: 180px;
+  background: linear-gradient(to bottom right, #3b2f24, #2e241c);
+  border: 2px solid #d2b48c;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(210, 180, 140, 0.4),
+    inset 0 0 6px rgba(210, 180, 140, 0.15);
+  display: none;
+  z-index: 9999;
+}
+
+#contextMenu-fieldCards ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#contextMenu-fieldCards li {
+  padding: 5px 5px;
+  border-bottom: 1px solid rgba(255, 236, 200, 0.07);
+  color: #f5deb3;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+}
+
+#contextMenu-fieldCards li:hover {
+  background-color: rgba(255, 236, 200, 0.08);
+  color: #fff6dd;
+  box-shadow: inset 0 0 12px rgba(255, 222, 173, 0.2),
+    0 0 6px rgba(255, 222, 173, 0.1);
+  scale: 1.1;
+}
+/* ==================== auf dem Feld ==================== */
+/* ==================== in dem Friedhof ================= */
+#contextMenu-inFriedhofModal {
+  position: absolute;
+  width: 180px;
+  background: linear-gradient(to bottom right, #3b2f24, #2e241c);
+  border: 2px solid #d2b48c;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(210, 180, 140, 0.4),
+    inset 0 0 6px rgba(210, 180, 140, 0.15);
+  display: none;
+  z-index: 9999;
+}
+
+#contextMenu-inFriedhofModal ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#contextMenu-inFriedhofModal li {
+  padding: 5px 5px;
+  border-bottom: 1px solid rgba(255, 236, 200, 0.07);
+  color: #f5deb3;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+}
+
+#contextMenu-inFriedhofModal li:hover {
+  background-color: rgba(255, 236, 200, 0.08);
+  color: #fff6dd;
+  box-shadow: inset 0 0 12px rgba(255, 222, 173, 0.2),
+    0 0 6px rgba(255, 222, 173, 0.1);
+  scale: 1.1;
+}
+/* ==================== in dem Friedhof ================= */
+/* ==================== verbannt  ================= */
+#contextMenu-inbanishedModal {
+  position: absolute;
+  width: 180px;
+  background: linear-gradient(to bottom right, #3b2f24, #2e241c);
+  border: 2px solid #d2b48c;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(210, 180, 140, 0.4),
+    inset 0 0 6px rgba(210, 180, 140, 0.15);
+  display: none;
+  z-index: 9999;
+}
+
+#contextMenu-inbanishedModal ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#contextMenu-inbanishedModal li {
+  padding: 5px 5px;
+  border-bottom: 1px solid rgba(255, 236, 200, 0.07);
+  color: #f5deb3;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+}
+
+#contextMenu-inbanishedModal li:hover {
+  background-color: rgba(255, 236, 200, 0.08);
+  color: #fff6dd;
+  box-shadow: inset 0 0 12px rgba(255, 222, 173, 0.2),
+    0 0 6px rgba(255, 222, 173, 0.1);
+  scale: 1.1;
+}
+/* ==================== verbannt  ================= */
+/* ==================== auf dem deck ==================== */
+#contextMenu-onDeck {
+  position: absolute;
+  width: 180px;
+  background: linear-gradient(to bottom right, #3b2f24, #2e241c);
+  border: 2px solid #d2b48c;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(210, 180, 140, 0.4),
+    inset 0 0 6px rgba(210, 180, 140, 0.15);
+  display: none;
+  z-index: 9999;
+}
+
+#contextMenu-onDeck ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#contextMenu-onDeck li {
+  padding: 5px 5px;
+  border-bottom: 1px solid rgba(255, 236, 200, 0.07);
+  color: #f5deb3;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+}
+
+#contextMenu-onDeck li:hover {
+  background-color: rgba(255, 236, 200, 0.08);
+  color: #fff6dd;
+  box-shadow: inset 0 0 12px rgba(255, 222, 173, 0.2),
+    0 0 6px rgba(255, 222, 173, 0.1);
+  scale: 1.1;
+}
+/* ==================== auf dem deck ==================== */
+/*  =============== im extra deck ================ */
+#contextMenu-inExtraDeckModal {
+  position: absolute;
+  width: 180px;
+  background: linear-gradient(to bottom right, #3b2f24, #2e241c);
+  border: 2px solid #d2b48c;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(210, 180, 140, 0.4),
+    inset 0 0 6px rgba(210, 180, 140, 0.15);
+  display: none;
+  z-index: 9999;
+}
+
+#contextMenu-inExtraDeckModal ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#contextMenu-inExtraDeckModal li {
+  padding: 5px 5px;
+  border-bottom: 1px solid rgba(255, 236, 200, 0.07);
+  color: #f5deb3;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+}
+
+#contextMenu-inExtraDeckModal li:hover {
+  background-color: rgba(255, 236, 200, 0.08);
+  color: #fff6dd;
+  box-shadow: inset 0 0 12px rgba(255, 222, 173, 0.2),
+    0 0 6px rgba(255, 222, 173, 0.1);
+  scale: 1.1;
+}
+/*  =============== im extra deck ================ */
+/* ==================== im deck ======================= */
+#contextMenu-inDeckModal {
+  position: absolute;
+  width: 180px;
+  background: linear-gradient(to bottom right, #3b2f24, #2e241c);
+  border: 2px solid #d2b48c;
+  border-radius: 4px;
+  box-shadow: 0 0 8px rgba(210, 180, 140, 0.4),
+    inset 0 0 6px rgba(210, 180, 140, 0.15);
+  display: none;
+  z-index: 9999;
+}
+
+#contextMenu-inDeckModal ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#contextMenu-inDeckModal li {
+  padding: 5px 5px;
+  border-bottom: 1px solid rgba(255, 236, 200, 0.07);
+  color: #f5deb3;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.4px;
+}
+
+#contextMenu-inDeckModal li:hover {
+  background-color: rgba(255, 236, 200, 0.08);
+  color: #fff6dd;
+  box-shadow: inset 0 0 12px rgba(255, 222, 173, 0.2),
+    0 0 6px rgba(255, 222, 173, 0.1);
+  scale: 1.1;
+}
+/* ==================== im deck ======================= */
+/* ==================== ContextMenus =============================== */
+
+/* ==================== Spielfeld ==================== */
+#spiellayout {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.spielfeld-feld .karte:hover {
+  scale: 1.1;
+}
+.spielfeld-feld:hover {
+  box-shadow: 0 0 8px rgba(210, 180, 140, 0.4),
+    inset 0 0 6px rgba(210, 180, 140, 0.15);
+}
+/* ==================== Spielfeld ==================== */
+/* ==================== Extra Deck ==================== */
+
+#extraDeckModal .deckKartenContainer {
+  gap: 4px;
+  width: 90%;
+}
+/* ==================== Extra Deck ==================== */
+/* ==================== Main Deck ==================== */
+.deck-karte {
+  width: 85px;
+  height: 110px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+/* ==================== Main Deck ==================== */
+
+.karte.horizontal {
+  transform: rotate(90deg);
+  width: 120px;
+  height: 90px;
+}
+.karte.horizontal:hover {
+  transform: rotate(90deg);
+  scale: 1.1;
+}
+
+.karte.vertical {
+  transform: rotate(0deg);
+}
+
+.karte img:hover {
+  transform: scale(1.1);
+}
+
+/* ==================== Main Deck ==================== */
+
+/* ==================== Friedhof ==================== */
+.graveyard-cards .karte {
+  width: 85px;
+  height: 120px;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* ==================== Friedhof ==================== */
+
+.verbanntPlayer2 img,
+.verbanntPlayer1 img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 120px;
+  width: 85px;
+}
+
+.modal img {
+  height: 200px;
+  object-fit: cover;
+  margin: 5px;
+}
+
+.modal img:hover {
+  transform: scale(1.1);
+  transition: all 0.1s ease-in;
+}
+
+#linke-seite {
+  min-width: 250px;
+  max-width: 250px;
+  background: rgba(0, 0, 0, 0.685);
+  margin-right: 20px;
+  border-right: 3px solid #000000;
+  padding: 10px;
+  color: white;
+}
+
+.deck-count {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  font-size: 12px;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: yellowgreen;
+  padding: 2px 5px;
+  border-radius: 4px;
+  pointer-events: none;
+  height: 30px;
+  width: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+/* So lassen ================================================= */
+
+/* grid lassen ================================================= */
+
+
+/* Karte auf dem ExtraDeck */
+.open-extra-card {
+  width: 85px;
+  height: 120px;
+  position: absolute;
+}
+/* Karte auf dem ExtraDeck */
+.parent {
+  display: grid;
+  grid-template-columns: repeat(9, 120px);
+  grid-template-rows: repeat(5, 120px);
+  box-shadow: 0 0 38px rgb(210, 180, 140), inset 0 0 36px rgb(90, 79, 64);
+  background-color: #000000a2;
+  margin: 2px;
+  gap: 8px;
+  place-items: center;
+}
+
+.parent > div {
+  border: 1px solid rgb(210, 180, 140);
+  margin: 2px;
+  cursor: pointer;
+  height: 120px;
+  width: 85px;
+  background: rgba(0, 0, 0, 0.63);
+}
+
+/* Grid-Bereiche */
+.div1  { grid-area: 5 / 3 / 6 / 4; }
+.div2  { grid-area: 5 / 4 / 6 / 5; }
+.div3  { grid-area: 5 / 5 / 6 / 6; }
+.div4  { grid-area: 5 / 6 / 6 / 7; }
+.div5  { grid-area: 5 / 7 / 6 / 8; }
+.div6  { grid-area: 5 / 9 / 6 / 10; }
+.div7  { grid-area: 4 / 9 / 5 / 10; }
+.div8  { grid-area: 3 / 9 / 4 / 10; }
+.div9  { grid-area: 1 / 3 / 2 / 4; }
+.div10 { grid-area: 1 / 4 / 2 / 5; }
+.div11 { grid-area: 1 / 5 / 2 / 6; }
+.div12 { grid-area: 1 / 6 / 2 / 7; }
+.div13 { grid-area: 1 / 7 / 2 / 8; }
+.div14 { grid-area: 1 / 1 / 2 / 2; }
+.div15 { grid-area: 2 / 1 / 3 / 2; }
+.div16 { grid-area: 3 / 1 / 4 / 2; }
+.div17 { grid-area: 4 / 3 / 5 / 4; }
+.div18 { grid-area: 4 / 4 / 5 / 5; }
+.div19 { grid-area: 4 / 5 / 5 / 6; }
+.div20 { grid-area: 4 / 6 / 5 / 7; }
+.div21 { grid-area: 4 / 7 / 5 / 8; }
+.div22 { grid-area: 2 / 3 / 3 / 4; }
+.div23 { grid-area: 2 / 4 / 3 / 5; }
+.div24 { grid-area: 2 / 5 / 3 / 6; }
+.div25 { grid-area: 2 / 6 / 3 / 7; }
+.div26 { grid-area: 2 / 7 / 3 / 8; }
+.div27 { grid-area: 3 / 4 / 4 / 5; }
+.div28 { grid-area: 3 / 6 / 4 / 7; }
+.div29 { grid-area: 4 / 2 / 5 / 3; }
+.div30 { grid-area: 4 / 8 / 5 / 9; }
+.div31 { grid-area: 2 / 2 / 3 / 3; }
+.div32 { grid-area: 2 / 8 / 3 / 9; }
+.div33 { grid-area: 3 / 2 / 4 / 3; }
+.div34 { grid-area: 3 / 8 / 4 / 9; }
+.div35 { grid-area: 5 / 1 / 6 / 2; }
+.div36 { grid-area: 1 / 9 / 2 / 10; }
+
+/* grid lassen ================================================= */
+/* ============ postion von karten im friedhof oder verbannt ============ */
+.friedhofPlayer1,
+.friedhofPlayer2,
+.verbanntPlayer2,
+.verbanntPlayer1 {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* ============ postion von karten im friedhof oder verbannt ============ */
+/* =========== zonen highlight =============== */
+
+.z-f {
+  box-shadow: #fff 0 -1px 4px, rgb(43, 255, 0) 0 -2px 10px, #0b7e01 0 0px 20px,
+    rgb(0, 255, 157) 0 -8px 20px, 5px 5px 15px 5px rgba(0, 0, 0, 0);
+}
+.m-zone {
+  box-shadow: #fff 0 -1px 4px, rgb(255, 174, 0) 0 -2px 10px, #ff6600 0 0px 20px,
+    rgb(167, 91, 5) 0 -8px 20px, 5px 5px 15px 5px rgba(0, 0, 0, 0);
+}
+.p-zone {
+  box-shadow: #ff5454 0 -1px 4px, rgb(72, 255, 0) 0 -8px 20px, 5px 5px 15px 5px,
+    #ff0000 0 -8px 40px, rgb(255, 0, 0) 0 8px 20px,
+    5px 5px 15px 5px rgba(0, 0, 0, 0);
+}
+.f-zone {
+  box-shadow: #fff 0 -1px 4px, rgb(0, 255, 128) 0 -2px 10px, #00ebfc 0 0px 20px,
+    rgb(0, 255, 157) 0 -8px 20px, 5px 5px 15px 5px rgba(0, 0, 0, 0);
+}
+.em-zone {
+  box-shadow: #545fff 0 -1px 4px, rgb(0, 60, 255) 0 -8px 20px, 5px 5px 15px 5px,
+    #0066ff 0 -8px 40px, rgb(0, 4, 255) 0 8px 20px,
+    5px 5px 15px 5px rgba(0, 0, 0, 0);
+}
+.grave-zone {
+  box-shadow: #ffffff 0 -1px 4px, rgb(255, 255, 255) 0 -8px 20px,
+    5px 5px 15px 5px, #fafcff 0 -8px 40px, rgb(255, 255, 255) 0 8px 20px,
+    5px 5px 15px 5px rgba(0, 0, 0, 0);
+}
+.banish-zone {
+  box-shadow: #000000 0 -1px 4px, rgb(8, 8, 8) 0 -8px 20px, 5px 5px 15px 5px,
+    #000000 0 -8px 40px, rgb(0, 0, 0) 0 8px 20px,
+    5px 5px 15px 5px rgba(0, 0, 0, 0);
+}
+.highlight-zone {
+  box-shadow: #fff 0 -1px 4px, rgb(255, 0, 149) 0 -2px 10px, #b700ff 0 0px 20px,
+    red 0 -8px 20px, 5px 5px 15px 5px rgba(0, 0, 0, 0);
+  cursor: pointer;
+}
+/* =========== zonen highlight =============== */
+/* =========== Pendel kristalle =============== */
+.parent .pendel-rechts1 {
+  background: url(./Pictuares/Pendel-rechts.png) no-repeat center;
+  background-size: 65px 50px;
+}
+.parent .pendel-rechts2 {
+  background: url(./Pictuares/Pendel-rechts.png) no-repeat center;
+  background-size: 65px 50px;
+  rotate: 180deg;
+}
+.parent .pendel-links1 {
+  background: url(./Pictuares/Pendel-links.png) no-repeat center;
+  background-size: 65px 50px;
+}
+.parent .pendel-links2 {
+  background: url(./Pictuares/Pendel-links.png) no-repeat center;
+  background-size: 65px 50px;
+  rotate: 180deg;
+}
+/* =========== Pendel kristalle =============== */
+/* karten container im modal */
+.modal-content {
+  box-shadow: 0 0 38px rgb(210, 180, 140), inset 0 0 36px rgb(143, 125, 101);
+  background: #222;
+  padding: 20px;
+  border-radius: 10px;
+  height: 80%;
+  width: 80%;
+  overflow-y: auto;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: #e2c28e #1b1a17;
+}
+/* karten container im modal */
+/* postion der karten im modal */
+.deckKartenContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+/* postion der karten im modal */
+
+#extraDeckModal,
+#deckModal,
+#banishedModal,
+#graveyardModal {
+  position: fixed;
+  top: 10%;
+  left: 20%;
+  width: 70vw;
+  height: 80vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+.modal-zone {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* wichtig für das modal vom friedhof und banished */
+.modal.hidden {
+  display: none !important;
+  visibility: hidden;
+}
+/* wichtig für das modal vom friedhof und banished */
+/*=========================== Spielverlauf =========================== */
+.spielverlauf-container {
+  background: #1b1a17;
+  border: 1px solid rgba(255, 236, 200, 0.1);
+  border-radius: 6px;
+  padding: 12px;
+  width: 225px;
+  color: #fceabb;
+  box-shadow: 0 0 8px rgba(255, 236, 200, 0.06);
+}
+
+.spielverlauf-container h3 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #f7e6c4;
+  border-bottom: 1px solid rgba(255, 236, 200, 0.2);
+  padding-bottom: 4px;
+}
+
+#spielverlauf {
+  height: 250px;
+  overflow-y: auto;
+  background-color: #12110f;
+  border: 1px solid rgba(255, 236, 200, 0.08);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  scrollbar-width: thin;
+  scrollbar-color: #e2c28e #1b1a17;
+}
+
+#spielverlauf::-webkit-scrollbar {
+  width: 8px;
+}
+
+#spielverlauf::-webkit-scrollbar-track {
+  background: #1b1a17;
+}
+
+#spielverlauf::-webkit-scrollbar-thumb {
+  background-color: #e2c28e;
+  border-radius: 4px;
+}
+
+#spielverlauf p {
+  margin: 6px 0;
+  padding: 6px 10px;
+  background-color: rgba(255, 236, 200, 0.05);
+  border-left: 3px solid #e2c28e;
+  color: #f7e6c4;
+  font-size: 0.9rem;
+}
+
+/* lp boxen ============================================================================*/
+.lp-box {
+  background: #1b1a17;
+  border: 1px solid rgba(255, 236, 200, 0.15);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  width: fit-content;
+  box-shadow: 0 0 10px rgba(255, 236, 200, 0.05);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.lifepoints {
+  color: #fceabb;
+  font-size: 1rem;
+  font-weight: 600;
+  text-shadow: 0 0 1px #e2c28e;
+  min-width: 160px;
+}
+
+.lp-button {
+  background-color: rgba(226, 194, 142, 0.1);
+  border: 1px solid rgba(226, 194, 142, 0.3);
+  color: #fceabb;
+  font-size: 1rem;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.lp-button:hover {
+  background-color: rgba(226, 194, 142, 0.25);
+  transform: scale(1.05);
+}
+
+.lp-button:active {
+  background-color: rgba(226, 194, 142, 0.4);
+  transform: scale(0.95);
+}
+.lp-box:first-child {
+  position: absolute;
+  top: 20px;
+  left: 0px;
+}
+.lp-box:nth-child(2) {
+  position: absolute;
+  top: 20px;
+  right: -200px;
+}
+/* lp boxen ============================================================================*/
+
+/* =================================================== Deckauswahl ================================================ */
+
+.skills {
+  display: flex;
+  width: 100%;
+  height: 90vh;
+  padding: 70px 10% 0;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.skillContainer img {
+  width: 100px;
+  margin: 40px;
+}
+
+.skills h2 {
+  text-align: center;
+  font-size: 3rem;
+  text-shadow: var(--text-shaddow-dark);
+}
+
+.skillContainer h3 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  text-shadow: var(--text-shaddow-dark);
+}
+
+.skillContainer p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+  text-shadow: var(--text-shaddow-dark);
+}
+
+.skillContainer {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.skillContainer div {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 400px;
+}
+
+.one div:nth-child(1) {
+  opacity: 0;
+  animation: slideRight 1s ease forwards;
+  animation-delay: 1.2s;
+}
+.one div:nth-child(2) {
+  opacity: 0;
+  animation: slideBottom 1s ease forwards;
+  animation-delay: 2.8s;
+}
+
+.one div:nth-child(3) {
+  opacity: 0;
+  animation: slideLeft 1s ease forwards;
+  animation-delay: 2.4s;
+}
+
+.two div:nth-child(1) {
+  opacity: 0;
+  animation: slideTop 1s ease forwards;
+  animation-delay: 1.6s;
+}
+
+.two div:nth-child(2) {
+  opacity: 0;
+  animation: slideTop 1s ease forwards;
+  animation-delay: 2s;
+}
+/* ==================================================portfolio=================================================== */
+/* ==================================================portfolio=================================================== */
+/* ==================================================portfolio=================================================== */
+button {
+  background: transparent;
+  border-radius: 10%;
+  height: 50px;
+}
+.portfolio h1 {
+  /* text-align: center; */
+  font-size: 2rem;
+  text-shadow: var(--text-shaddow-dark);
+  margin: 0;
+}
+.banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.banner .slider {
+  position: absolute;
+  width: 200px;
+  height: 250px;
+  top: 10%;
+  left: calc(50% -100px);
+  transform-style: preserve-3d;
+  transform: perspective(1000px);
+  animation: autoRun 30s linear infinite;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.item a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  text-align: center;
+  background: var(--accent-gradient-dark);
+  color:black ;
+  border-radius: 2px;
+  padding: 4px 6px;
+  margin-top: 4px;
+  display: inline-block;
+}
+
+@keyframes autoRun {
+  from {
+    transform: perspective(1000px) rotateX(-10deg) rotateY(0deg);
+  }
+  to {
+    transform: perspective(1000px) rotateX(-10deg) rotateY(-360deg);
+  }
+}
+
+.banner .slider .item {
+  position: absolute;
+  inset: 0 0 0 0;
+  transform: rotateY(calc(var(--position) * (360 / var(--quantity)) * 1deg))
+    translateZ(550px);
+}
+
+.banner .slider .item img {
+  width: 90%;
+  height: 90%;
+}
+:root {
+  --bg-dark: #1b1a17; /* tiefes Dunkelbraun, fast schwarz – für Hintergründe */
+  --text-dark: #fceabb; /* heller Sandton – für Texte */
+  --accent-gradient-dark: linear-gradient(
+    45deg,
+    #e2c28e,        /* heller Sand / Beige */
+    #8c735a,        /* technisches Braungrau */
+    #e2c28e
+  );
+}
+.trenner {
+  width: 100%;
+  height: 5px;
+  background: var(--accent-gradient-dark);
+  margin: 30px 0;
+}
+
+/* Overlay-Hintergrund */
+#deckSelectionOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(20, 18, 15, 0.288);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Inhalt im Overlay */
+.headline {
+  background: rgba(27, 26, 23, 0.718);
+  border: 1px solid rgba(255, 236, 200, 0.2);
+  border-radius: 10px;
+  padding: 32px;
+  box-shadow: 0 0 20px rgba(255, 236, 200, 0.1);
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 800px;
+}
+
+/* Player-Auswahlbereiche */
+.player-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fceabb;
+  gap: 10px;
+  min-width: 200px;
+}
+
+.player-choice h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  text-shadow: 0 0 1px #e2c28e;
+}
+
+/* Dropdown */
+.player-choice select {
+  background: rgba(27, 26, 23, 0.718);
+  border: 1px solid rgba(226, 194, 142, 0.4);
+  color: rgb(226, 194, 142);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 160px;
+  cursor: pointer;
+}
+
+.player-choice select:focus {
+  outline: none;
+  border-color: #fceabb;
+  background: rgba(226, 194, 142, 0.2);
+}
+
+/* Deckname-Anzeige */
+.player-choice p {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #e2c28e;
+}
+
+/* Confirm-Button */
+#deckConfirmBtn {
+  background: rgba(226, 194, 142, 0.192);
+  border: 1px solid rgba(226, 194, 142, 0.4);
+  color: #fceabb;
+  padding: 14px 28px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 0 10px rgba(255, 236, 200, 0.1);
+}
+
+#deckConfirmBtn h1 {
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+#deckConfirmBtn:hover {
+  background: rgba(226, 194, 142, 0.3);
+  transform: scale(1.03);
+}
+
+#deckConfirmBtn:active {
+  background: rgba(226, 194, 142, 0.4);
+  transform: scale(0.97);
+}
+
+#hoveredCardImage {
+  transition: opacity 0.3s ease;
+  opacity: 1;
+}
+
+#card-text-popup {
+  position: absolute;
+  max-width: 200px;
+  z-index: 10000;
+  height: 150px ;
+  color: #e2c28e;
+  overflow-y: auto;
+  background-color: #12110f;
+  border: 1px solid rgba(255, 236, 200, 0.08);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 1rem;
+  line-height: 1.4;
+  scrollbar-width: thin;
+  scrollbar-color: #e2c28e #1b1a17;
+}
+
+#card-text-popup.hidden {
+  display: none;
+}
+
+.card-stats {
+  position: absolute;
+  bottom: 2px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: 11px;
+  padding: 2px 3px;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+
+
+
+
+
+
+  html {
+    /* transform: scale(.9) ;
+    transform-origin: top left; */
+  }
+  
+#gesamt-wrapper {
+  display: flex;
+  justify-content: flex-start; /* Kinder links ausrichten */
+  align-items: flex-start;     /* oben ausrichten */
+}
+
+#spiellayout {
+  transform: scale(0.8) translateX(0px); /* oder mehr/less */
+  transform-origin: top left;
+}
+
+#spielfeld-wrapper {
+    transform: scale(.6) ;
+    transform-origin: top left;
+}
+    /* 
+
+.hand .karte {
+  width: calc(100px * var(--scale));
+  height: calc(140px * var(--scale));
+  margin: calc(3px * var(--scale));
+}
+
+.deck-karte {
+  width: calc(85px * var(--scale));
+  height: calc(110px * var(--scale));
+}
+
+.karte.horizontal {
+  width: calc(120px * var(--scale));
+  height: calc(90px * var(--scale));
+}
+
+.karte.vertical {
+  width: calc(85px * var(--scale));
+  height: calc(120px * var(--scale));
+}
+
+body, html {
+  font-size: calc(16px * var(--scale));
+}
+
+.parent {
+  grid-template-columns: repeat(11, calc(120px * var(--scale)));
+  grid-template-rows: repeat(5, calc(120px * var(--scale)));
+  gap: calc(8px * var(--scale));
+}
+
+#extraDeckModal,
+#deckModal,
+#banishedModal,
+#graveyardModal {
+  width: calc(70vw * var(--scale));
+  height: calc(80vh * var(--scale));
+  padding: calc(20px * var(--scale));
+}
+
+button, .lp-button {
+  padding: calc(6px * var(--scale)) calc(12px * var(--scale));
+  font-size: calc(1rem * var(--scale));
+}
+
+.spielverlauf-container {
+  padding: calc(12px * var(--scale));
+  width: calc(325px * var(--scale));
+} */

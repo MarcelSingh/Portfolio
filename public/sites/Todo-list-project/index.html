@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo-List</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/phosphor-icons@1.4.2/css/phosphor.min.css"
+    />
+  </head>
+  <body>
+    <header>
+      <nav class="navParent">
+        <div class="burgermenuParent">
+          <div class="burger" id="burger">&#9776;</div>
+        </div>
+        <div class="coin-counter">Coins: <span id="coinCount">0</span></div>
+        <div>
+          <h1>Just do it!</h1>
+        </div>
+        <div>
+          <input
+            type="text"
+            placeholder="Add a new Todo....."
+            class="custom-input"
+            id="todofield"
+          />
+          <button class="modern-button hinzufügen" id="addTodoBtn">+</button>
+        </div>
+        <section class="progress-section" id="progressWrapper">
+          <label for="todoProgress">
+            Progress: <span id="progressCount">0</span>/10
+          </label>
+          <progress id="todoProgress" value="0" max="10"></progress>
+          <div id="coinPopup" class="coin-popup">+1 Coin!</div>
+        </section>
+         
+      </nav>
+    </header>
+    <div class="sideMenu" id="sideMenu">
+      <h2>Redeemed Rewards!</h2>
+      <ul></ul>
+      <button class="modern-button deleteAllRewards">Delete Rewards</button>
+    </div>
+    	<!-- &#127873; geschenk -->
+    <!--<button>To-dos to done &#9654;</button> ▶ Pfeil nach rechts -->
+    <!--<button>To-dos down &#9660;</button> ▼ Pfeil nach unten -->
+    <main>
+      <div class="mainParent">
+        <!-- =======================container one======================= -->
+        <div class="container">
+          <div class="todo-container container-blue">
+            <h2 class="h2-1">Questboard</h2>
+            <ul id="todoList" class="todo-list"></ul>
+          </div>
+        </div>
+
+        <!-- =======================container one======================= -->
+        <!-- =======================container two======================= -->
+        <div class="container">
+          <div class="todo-container container-green">
+            <h2 class="h2-2">In progress</h2>
+            <ul id="inProgress" class="todo-list"></ul>
+          </div>
+        </div>
+
+        <!-- =======================container two======================= -->
+        <!-- =======================container three======================= -->
+        <div class="container">
+          <div class="todo-container container-red">
+            <h2 class="h2-3">Done</h2>
+            <ul id="finished" class="todo-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="deleteBtn">
+        <button
+          class="modern-button deleteAllTodos"
+          id="clearDoneBtn"
+          style="margin-left: 10px"
+        >
+          &#128465;! Delete All !&#128465;
+        </button>
+      </div>
+      <!-- =======================container three======================= -->
+    </main>
+    <footer>
+      <div class="rewardContainer">
+        <section class="rewards-section">
+          <h2>Rewards</h2>
+          <div class="reward-input">
+            <input
+              class="rewardInputField"
+              type="text"
+              id="rewardField"
+              placeholder="What do you wish for..."
+            />
+            <input
+              class="CoinCounterInput"
+              type="number"
+              id="rewardCost"
+              placeholder="Coins"
+              min="1"
+              max="1000"
+            />
+            <button class="rewardButton" id="addRewardBtn">Add a Reward</button>
+          </div>
+          
+          <div class="rewards-container" id="rewardsBoard"></div>
+        </section>
+      </div>
+    </footer>
+    <script src="./script.js"></script>
+  </body>
+</html>

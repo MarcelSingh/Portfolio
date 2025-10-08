@@ -1,26 +1,665 @@
+/* Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap");
+
+/* Tailwind */
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --bg-dark: #0c1022;
+  --text-dark: #ffffff;
+  --accent-gradient-dark: linear-gradient(45deg, #f06, #3cf);
+  --button-bg-dark: linear-gradient(45deg, #f06, #3cf, #f06);
+  --border-color-dark: #ffffff;
+  --glow-gradient-dark: linear-gradient(#f06, #3cf);
+  --text-shaddow-dark: #000000 0 0 2px, #000000 0 0 4px, #f06 0 0 6px,
+    #3cf 0 0 8px;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --bg-light: #c4fad2;
+  --text-light: #2f3e46;
+  --accent-gradient-light: linear-gradient(45deg, #57cc99, #0026ff);
+  --button-bg-light: linear-gradient(45deg, #0026ff, #57cc99, #0026ff);
+  --border-color-light: #a3b18a;
+  --glow-gradient-light: linear-gradient(#0026ff, #57cc99);
+  --text-shaddow-light: #fff 0 0 2px, #fff 0 0 4px, #57cc99 0 0 6px,
+    #0026ff 0 0 8px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --btn-bg: var(--button-bg-dark);
+  --accent-gradient: var(--accent-gradient-dark);
+  --text: var(--text-dark);
+  --button-bg: var(--button-bg-dark);
+  --glow-gradient: var(--glow-gradient-dark);
+  --text-shaddow: var(--text-shaddow-dark);
+  --border-color: var(--border-color-dark);
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+  font-family: "Orbitron", sans-serif;
+  transition: background-color 0.5s, color 0.5s;
 }
+body.light-mode {
+  --btn-bg: var(--button-bg-light);
+  --accent-gradient: var(--accent-gradient-light);
+  --text: var(--text-light);
+  --button-bg: var(--button-bg-light);
+  --glow-gradient: var(--glow-gradient-light);
+  --text-shaddow: var(--text-shaddow-light);
+  --border-color: var(--border-color-light);
+  background-color: var(--bg-light);
+  color: var(--text-light);
+}
+
+
+.trenner {
+  width: 100%;
+  height: 10px;
+  background: var(--accent-gradient);
+  margin: 50px 0;
+}
+
+.hover-color:hover {
+  color: var(--glow-gradient-dark);
+}
+
+@layer utilities {
+  @keyframes slide-right {
+    0% {
+      opacity: 0;
+      transform: translateX(-100px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes slide-left {
+    0% {
+      opacity: 0;
+      transform: translateX(100px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  @keyframes slide-top {
+    0% {
+      opacity: 0;
+      transform: translateY(100px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes zoom-in {
+    0% {
+      opacity: 0;
+      transform: scale(0);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes spin-slow {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-slide-right {
+    animation: slide-right 1s ease forwards;
+  }
+  .animate-slide-left {
+    animation: slide-left 1s ease forwards;
+  }
+  .animate-slide-top {
+    animation: slide-top 1s ease forwards;
+  }
+  .animate-zoom-in {
+    animation: zoom-in 1s ease forwards;
+  }
+  .animate-spin-slow {
+    animation: spin-slow 10s linear infinite;
+  }
+}
+
+
+.navbar-scroll {
+  background-color: #333;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+
+/* ================================================================ home =========================================================== */
+
+.home {
+  width: 100%;
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 10% 0;
+}
+
+.home-content {
+  max-width: 500px;
+  margin-left: -30px;
+}
+
+.home-content h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0;
+  animation: slideRight 1s ease forwards;
+  animation-delay: 0.7s;
+  text-shadow: var(--text-shaddow-dark);
+}
+
+.home-content h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  opacity: 0;
+  animation: slideLeft 1s ease forwards;
+  animation-delay: 1s;
+  text-shadow: var(--text-shaddow-dark);
+}
+
+.home-content p {
+  font-size: 1rem;
+  margin: 20px 0 40px;
+  opacity: 0;
+  animation: slideLeft 1s ease forwards;
+  animation-delay: 1.3s;
+  text-shadow: var(--text-shaddow-dark);
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 48px;
+  border-radius: 40px;
+  font-size: 19px;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 1px;
+  z-index: 1;
+  opacity: 0;
+  animation: slideTop 1s ease forwards;
+  animation-delay: 1.8s;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  inset: 0;
+  background: var(--accent-gradient);
+  border-radius: 40px;
+  z-index: -1;
+  transition: 0.5s ease;
+}
+
+/* ================================================================ icons =========================================================== */
+
+.home-sci a {
+  /* position: relative; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 40px;
+  height: 40px;
+  background: var(--accent-gradient);
+  border-radius: 50%;
+  font-size: 20px;
+  color: var(--text-dark);
+  text-decoration: none;
+  margin: 20px;
+  z-index: 1;
+}
+
+.home-sci a:nth-child(1) {
+  opacity: 0;
+  animation: slideBottom 1s ease forwards;
+  animation-delay: 2.4s;
+}
+
+.home-sci a:nth-child(2) {
+  opacity: 0;
+  animation: slideBottom 1s ease forwards;
+  animation-delay: 2.1s;
+}
+
+.home-sci a:nth-child(3) {
+  opacity: 0;
+  animation: slideRight 1s ease forwards;
+  animation-delay: 2.1s;
+}
+
+.home-sci a:nth-child(4) {
+  opacity: 0;
+  animation: slideTop 1s ease forwards;
+  animation-delay: 2.1s;
+}
+
+.home-sci a:nth-child(5) {
+  opacity: 0;
+  animation: slideTop 1s ease forwards;
+  animation-delay: 2.4s;
+}
+
+.home-sci a::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--accent-gradient);
+  border-radius: 50%;
+  z-index: -1;
+  transition: 0.5s ease;
+}
+
+.home-sci a:hover::before {
+  filter: blur(5px);
+}
+
+.home-sci a::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #0c1022;
+  border-radius: 50%;
+  transform: scale(0.88);
+  z-index: -1;
+  transition: 0.5s ease;
+}
+
+.home-sci a:hover::after {
+  transform: scale(0);
+}
+
+/* ================================================================ home circle-img =========================================================== */
+
+.home-img {
+  width: 400px;
+  height: 400px;
+  opacity: 0; /* damit das bild zum anfang nicht zu sehen ist wird dann bei zoomIn auf opacity 1 gesetzt */
+  animation: zoomIn 1s ease forwards, floatImage 4s ease-in-out infinite;
+  animation-delay: 2.1s, 3.1s;
+}
+
+
+.home-img .glowing-circle {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+.glowing-circle span {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  background: var(--accent-gradient);
+  border-radius: 50%;
+  animation: circleRotate 3s linear infinite;
+}
+
+.glowing-circle span:nth-child(1) {
+  filter: blur(10px);
+}
+/* erster span ist unscharf und macht den shadow 2ter span ist scharf */
+
+.glowing-circle .image {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+
+
+/* ================================================================Keyframes Animation=========================================================== */
+@keyframes slideTop {
+  0% {
+    opacity: 0;
+    transform: translateY(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes slideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes slideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0px);
+  }
+}
+
+@keyframes slideBottom {
+  0% {
+    opacity: 0;
+    transform: translateY(-100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes zoomIn {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes floatImage {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-24px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes circleRotate {
+  0% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
+body.light-mode .trenner {
+  background: var(--accent-gradient-light);
+}
+
+body.light-mode .home-sci a {
+  background: var(--accent-gradient-light);
+}
+
+body.light-mode .home-sci a::before {
+  background: var(--accent-gradient-light);
+}
+
+body.light-mode .home-img .glowing-circle::after {
+  background: var(--bg-light);
+}
+
+body.light-mode .glowing-circle span {
+  background: var(--accent-gradient-light);
+}
+
+body.light-mode .item a {
+  background: var(--accent-gradient-light);
+}
+
+body.light-mode .contact {
+  border: 1px solid var(--border-color-light);
+  color: var(--text-light);
+}
+
+body.light-mode .contact input,
+body.light-mode .contact textarea {
+  background-color: rgba(0, 0, 0, 0.26);
+  color: var(--text-light);
+}
+
+/* body.light-mode .lightMode ul li button .icon {
+  color: blue;
+} */
+
+body.light-mode .lightMode ul li button .text {
+  color: blue;
+}
+
+body.light-mode .aboutTxt::-webkit-scrollbar-track {
+  background: var(--bg-light);
+}
+
+body.light-mode .home-content h1 {
+  text-shadow: var(--text-shaddow-light);
+}
+
+body.light-mode .home-content h3 {
+  text-shadow: var(--text-shaddow-light);
+}
+
+body.light-mode .home-content p {
+  text-shadow: var(--text-shaddow-light);
+}
+
+body.light-mode .aboutTxt {
+  text-shadow: var(--text-shaddow-light);
+}
+
+body.light-mode .skills h2 {
+  text-shadow: var(--text-shaddow-light);
+}
+
+body.light-mode .skillContainer h3 {
+  text-shadow: var(--text-shaddow-light);
+}
+
+body.light-mode .portfolio h2 {
+  text-shadow: var(--text-shaddow-light);
+}
+
+body.light-mode .contact h2 {
+  text-shadow: var(--text-shaddow-light);
+}
+
+body.light-mode .skillContainer p {
+  text-shadow: var(--text-shaddow-light);
+}
+
+body.light-mode .lightMode ul li.active button .icon {
+  transform: translateY(-32px) rotate(-360deg);
+}
+
+.aboutMe {
+  display: flex;
+  flex-direction: row-reverse;
+  width: 100%;
+  height: fit-content;
+  justify-content: center;
+  align-items: center;
+  padding: 70px 10% 0;
+}
+
+.aboutTxt {
+  text-align: center;
+  margin: 50px;
+  max-height: 450px;
+  overflow-y: auto; 
+  padding-right: 10px; 
+  text-shadow: var(--text-shaddow-dark);
+}
+
+.aboutTxt::-webkit-scrollbar {
+  width: 8px;
+}
+
+.aboutTxt::-webkit-scrollbar-track {
+  background: #0c1022;
+  border-radius: 4px;
+}
+
+.aboutTxt::-webkit-scrollbar-thumb {
+  background: var(--accent-gradient);
+  border-radius: 4px;
+}
+
+body.light-mode .aboutTxt::-webkit-scrollbar-track {
+  background: rgb(117, 190, 250);
+}
+
+.aboutTxt h2 {
+  margin-bottom: 50px;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.aboutTxt p {
+  font-size: 1.3rem;
+  margin: 20px 0 40px;
+}
+
+#projects h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0;
+  animation: slideRight 1s ease forwards;
+  animation-delay: 0.7s;
+  text-shadow: var(--text-shaddow);
+}
+
+
+
+
+.skills {
+  display: flex;
+  width: 100%;
+  /* height: 90vh; */
+  padding: 70px 10% 0;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.skillContainer img {
+  width: 100px;
+  margin: 40px;
+}
+
+.skills h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: var(--text-shaddow);
+}
+
+.skillContainer h3 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  text-shadow: var(--text-shaddow-dark);
+}
+
+.skillContainer p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+  text-shadow: var(--text-shaddow-dark);
+}
+
+.skillContainer {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.skillContainer div {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 400px;
+}
+
+
+.contact {
+  padding: 80px 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  min-width: 400px;
+  height: 500px;
+  margin:50px auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.contact h2 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-shadow: var(--text-shaddow);
+}
+
+.contact form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contact input,
+.contact textarea {
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  font-size: 1rem;
+  resize: none;
+  width: 80%;
+}
+.contact textarea {
+  height: 150px;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+  outline: none;
+  background-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+

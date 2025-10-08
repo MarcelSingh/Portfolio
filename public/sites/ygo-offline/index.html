@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Yu-Gi-Oh selfmade game</title>
+  </head>
+  <body>
+    <!-- ========================= Deckauswahl player1 & player2 ============================== -->
+    <!-- DECK-AUSWAHL OVERLAY -->
+    <div id="deckSelectionOverlay" class="overlay">
+      <div class="headline">
+        <div class="player-choice">
+          <h2>Player 1 Choice</h2>
+          <select id="deckSelector1">
+            <option value="">-- wählen --</option>
+          </select>
+          <p id="deckNameDisplay1">Kein Deck gewählt</p>
+        </div>
+        <button id="deckConfirmBtn">
+          <h1>Choose your Deck</h1>
+        </button>
+        <div class="player-choice">
+          <h2>Player 2 Choice</h2>
+          <select id="deckSelector2">
+            <option value="">-- wählen --</option>
+          </select>
+          <p id="deckNameDisplay2">Kein Deck gewählt</p>
+        </div>
+      </div>
+    </div>
+    <section class="portfolio" id="portfolio">
+      <div class="trenner"></div>
+      <div class="banner">
+        <div class="slider" style="--quantity: 17">
+          <div class="item" style="--position: 0">
+            <img src="./pictuares/deckBilder/deckCover/Nekroz-von-Brionac.png" alt="deck cover nekroz" />
+            <a href="#/">Nekroz</a>
+          </div>
+          <div class="item" style="--position: 1">
+            <img
+              src="./pictuares/deckBilder/deckCover/Bruderschaft-der-Feuerfaust-Adler.png"
+              alt="deck cover firefist"
+            />
+            <a href="#"
+              >Bruderschaft der Feuerfaust</a
+            >
+          </div>
+          <div class="item" style="--position: 2">
+            <img src="./pictuares/deckBilder/deckCover/Majespenst-Waschbär-Bunbuku.png" alt="deck cover majespecter" />
+            <a href="#">Majespenst</a>
+          </div>
+          <div class="item" style="--position: 3">
+            <img src="./pictuares/deckBilder/deckCover/Ultimativer-Antiker-Antriebsgolem.png" alt="deck cover antiker antrieb" />
+            <a href="#">Antiker Antrieb</a>
+          </div>
+          <div class="item" style="--position: 4">
+            <img src="./pictuares/deckBilder/deckCover/Apoqliphort-Towers.png" alt="deck cover qliphort" />
+            <a href="#">Qliphort</a>
+          </div>
+          <div class="item" style="--position: 5">
+            <img src="./pictuares/deckBilder/deckCover/Bujin-Yamato.png" alt="Deck cover Bujin" />
+            <a href="#">Bujin</a>
+          </div>
+          <div class="item" style="--position: 6">
+            <img src="./pictuares/deckBilder/deckCover/Evil★Zwillinge-Ki-sikil-und-Lil-la.png" alt="deck cover evil twins" />
+            <a href="#">Evil★Zwillinge</a>
+          </div>
+          <div class="item" style="--position: 7">
+            <img src="./pictuares/deckBilder/deckCover/Grapha,-Drachenoberherrscher-der-Finsteren-Welt.png"  alt="deck cover darkworld" />
+            <a href="#">Darkwolrd</a>
+          </div>
+          <div class="item" style="--position: 8">
+            <img src="./pictuares/deckBilder/deckCover/Gravekeeper's-Commandant .png" alt="deck cover gravekeeper" />
+            <a href="#">Grabwächter</a>
+          </div>
+          <div class="item" style="--position: 9">
+            <img src="./pictuares/deckBilder/deckCover/Infernoid-Flood.png" alt="deck cover infernoid" />
+            <a href="#">Infernoid</a>
+          </div>
+                    <div class="item" style="--position: 10">
+            <img src="./pictuares/deckBilder/deckCover/Legendäre-Sechs-Samurai-Shi-En.png" alt="deck cover Sechs samurai" />
+            <a href="#">Sechs Samurai</a>
+          </div>
+                    <div class="item" style="--position: 11">
+            <img src="./pictuares/deckBilder/deckCover/Losgekettete-Scheusslichkeit.png" alt="deck cover hakai" />
+            <a href="#">Losgekettet</a>
+          </div>
+                    <div class="item" style="--position: 12">
+            <img src="./pictuares/deckBilder/deckCover/Mayosenju-Hitot.png" alt="deck cover yosenju" />
+            <a href="#">Yosenju</a>
+          </div>
+                              <div class="item" style="--position: 13">
+            <img src="./pictuares/deckBilder/deckCover/Minerva,-the-Exalted-Lightsworn .png" alt="deck cover lightsworn" />
+            <a href="#">Lichtverpflichtet</a>
+          </div>
+                              <div class="item" style="--position: 14">
+            <img src="./pictuares/deckBilder/deckCover/PSY-Framelord-Omega.png" alt="deck cover Psy-Frame" />
+            <a href="#">PSY-Frame</a>
+          </div>
+                                        <div class="item" style="--position: 15">
+            <img src="./pictuares/deckBilder/deckCover/Streichbuben-Reiss-Röhr-Röster.png" alt="deck cover prankkids" />
+            <a href="#">Streichbuben</a>
+          </div>
+                                        <div class="item" style="--position: 16">
+            <img src="./pictuares/deckBilder/deckCover/Tellarknight-Ptolemaeus.png" alt="deck cover satellar" />
+            <a href="#">Tellarknight</a>
+          </div>
+        </div>
+      </div>
+      <div class="trenner"></div>
+    </section>
+
+    <!-- ========================= Deckauswahl player1 & player2 ============================== -->
+    <!-- ========================= Spielfeld - decks - hand - sidebar ============================== -->
+    <div id="spielfeld-container" style="display: none">
+      <div id="gesamt-wrapper" style="display: flex; height: 100vh">
+        <!-- Linke Seite -->
+        <div id="linke-seite">
+          <!-- Hier kannst du später was reinpacken -->
+          <h2>anvisierte Karte</h2>
+          <img
+            id="hoveredCardImage"
+            src="./Pictuares/hoverImage.jpg"
+            alt="Gehovertes Kartenbild"
+            style="
+              width: 100%;
+              height: auto;
+              border-radius: 8px;
+              box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            "
+          />
+          <div class="spielverlauf-container">
+            <h3>Spielverlauf</h3>
+            <div id="spielverlauf" style="overflow-y: auto"></div>
+          </div>
+        </div>
+        <div id="card-text-popup" class="hidden">
+          <p id="card-text-content"></p>
+        </div>
+
+        <div id="spiellayout">
+          <!-- Spieler 2 Hand -->
+          <!-- <div id="lifepoints-container"> -->
+          <div class="lp-box box1">
+            <div class="lifepoints" id="lp-player1">Spieler1 LP: 8000</div>
+            <button class="lp-button" data-player="player1" data-type="minus">
+              −
+            </button>
+            <button class="lp-button" data-player="player1" data-type="plus">
+              +
+            </button>
+          </div>
+
+          <div class="lp-box box2">
+            <div class="lifepoints" id="lp-player2">Spieler2LP: 8000</div>
+            <button class="lp-button" data-player="player2" data-type="minus">
+              −
+            </button>
+            <button class="lp-button" data-player="player2" data-type="plus">
+              +
+            </button>
+          </div>
+          <!-- </div> -->
+          <div class="hand hand-spieler hand-player2"></div>
+          <div class="parent spielfeld">
+
+            <div
+              class="div1 z-f z-fPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-trapSpell-1"
+            ></div>
+            <div
+              class="div2 z-f z-fPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-trapSpell-2"
+            ></div>
+            <div
+              class="div3 z-f z-fPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-trapSpell-3"
+            ></div>
+            <div
+              class="div4 z-f z-fPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-trapSpell-4"
+            ></div>
+            <div
+              class="div5 z-f z-fPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-trapSpell-5"
+            ></div>
+
+            <div
+              id="mainDeckContainer-player1"
+              class="div6 modal-zone deckPlayer1 deck deck-player1 main-deck"
+              data-player="player1"
+            >
+              <span class="deck-count" id="mainDeckCountPlayer1"></span>
+            </div>
+
+            <div class="div7 grave-zone modal-zone friedhofPlayer1">
+              <span class="deck-count" id="friedhofCountPlayer1"></span>
+              <div class="graveyard-cards"></div>
+            </div>
+
+            <div class="div8 banish-zone modal-zone verbanntPlayer1">
+              <span class="deck-count" id="verbanntCountPlayer1"></span>
+              <div class="banished-cards"></div>
+            </div>
+
+
+
+
+
+
+            <div
+              class="div9 z-f z-fPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-trapSpell-1"
+            ></div>
+            <div
+              class="div10 z-f z-fPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-trapSpell-2"
+            ></div>
+            <div
+              class="div11 z-f z-fPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-trapSpell-3"
+            ></div>
+            <div
+              class="div12 z-f z-fPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-trapSpell-4"
+            ></div>
+            <div
+              class="div13 z-f z-fPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-trapSpell-5"
+            ></div>
+
+            
+
+            <div
+              id="mainDeckContainer-player2"
+              class="div14 modal-zone deckPlayer2 deck deck-player2 main-deck"
+              data-player="player2"
+            >
+              <span class="deck-count" id="mainDeckCountPlayer2"></span>
+            </div>
+
+            <div class="div15 grave-zone modal-zone friedhofPlayer2">
+              <span class="deck-count" id="friedhofCountPlayer2"></span>
+              <div class="graveyard-cards"></div>
+            </div>
+
+            <div class="div16 banish-zone modal-zone verbanntPlayer2">
+              <span class="deck-count" id="verbanntCountPlayer2"></span>
+              <div class="banished-cards"></div>
+            </div>
+
+
+
+
+
+
+            <div
+              class="div17 m-zone monsterPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-monsterZone-1"
+            ></div>
+            <div
+              class="div18 m-zone monsterPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-monsterZone-2"
+            ></div>
+            <div
+              class="div19 m-zone monsterPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-monsterZone-3"
+            ></div>
+            <div
+              class="div20 m-zone monsterPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-monsterZone-4"
+            ></div>
+            <div
+              class="div21 m-zone monsterPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-monsterZone-5"
+            ></div>
+
+
+
+
+            <div
+              class="div22 m-zone monsterPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-monsterZone-1"
+            ></div>
+            <div
+              class="div23 m-zone monsterPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-monsterZone-2"
+            ></div>
+            <div
+              class="div24 m-zone monsterPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-monsterZone-3"
+            ></div>
+            <div
+              class="div25 m-zone monsterPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-monsterZone-4"
+            ></div>
+            <div
+              class="div26 m-zone monsterPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-monsterZone-5"
+            ></div>
+
+
+
+
+            <div
+              class="div27 em-zone spielfeld-feld extraMonsterZone1 field-player1 ExtraMonsterZone"
+              data-feld-id="player1-extraMonsterZone"
+            ></div>
+
+            <div
+              class="div28 em-zone spielfeld-feld extraMonsterZone2 field-player2 ExtraMonsterZone"
+              data-feld-id="player2-extraMonsterZone"
+            ></div>
+
+
+
+            <div
+              class="div29 pendel-links1 p-zone pendelZonePlayer1-1 spielfeld-feld field-player1"
+              data-feld-id="player1-pendelZone-1"
+            ></div>
+            <div
+              class="div30 pendel-rechts1 p-zone pendelZonePlayer1-2 spielfeld-feld field-player1"
+              data-feld-id="player1-pendelZone-2"
+            ></div>
+
+
+            <div
+              class="div31 pendel-rechts2 p-zone pendelZonePlayer2-1 spielfeld-feld field-player2"
+              data-feld-id="player2-pendelZone-1"
+            ></div>
+            <div
+              class="div32 pendel-links2 p-zone pendelZonePlayer2-2 spielfeld-feld field-player2"
+              data-feld-id="player2-pendelZone-2"
+            ></div>
+
+
+            <div
+              class="div33 f-zone fieldSpellPlayer1 spielfeld-feld field-player1"
+              data-feld-id="player1-fieldSpell"
+            ></div>
+
+            <div
+              class="div34 f-zone fieldSpellPlayer2 spielfeld-feld field-player2"
+              data-feld-id="player2-fieldSpell"
+            ></div>
+
+            <!-- Spieler 1 Extra Deck -->
+            <div class="div35 extra-deck-wrapper">
+              <div
+                class="div35 extra-deck"
+                data-player="player1"
+                id="extraDeckPlayer1"
+              >
+                <span
+                  class="div35 deck-count"
+                  id="extraDeckCountPlayer1"
+                ></span>
+              </div>
+            </div>
+
+
+
+            <!-- Spieler 2 Extra Deck -->
+            <div class="div36 extra-deck-wrapper">
+              <div
+                class="div36 extra-deck"
+                data-player="player2"
+                id="extraDeckPlayer2"
+              >
+                <span
+                  class="div36 deck-count"
+                  id="extraDeckCountPlayer2"
+                ></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spieler 1 Hand -->
+          <div class="hand hand-spieler hand-player1"></div>
+        </div>
+      </div>
+      <div id="deckModal" class="modal hidden">
+        <div class="modal-content">
+          <span id="closeDeckModal" class="close">&times;</span>
+          <div class="deckKartenContainer"></div>
+        </div>
+      </div>
+      <div id="extraDeckModal" class="modal hidden">
+        <div class="modal-content">
+          <span id="closeExtraDeckModal" class="close">&times;</span>
+          <div class="deckKartenContainer"></div>
+        </div>
+      </div>
+      <div id="graveyardModal" class="modal hidden">
+        <div class="modal-content">
+          <span id="closeGraveyardModal" class="close">&times;</span>
+          <div class="deckKartenContainer"></div>
+        </div>
+      </div>
+      <div id="banishedModal" class="modal hidden">
+        <div class="modal-content">
+          <span id="closeDanishedModal" class="close">&times;</span>
+          <div class="deckKartenContainer"></div>
+        </div>
+      </div>
+      <!-- Hand contextMenu -->
+      <div id="contextMenu-handCards">
+        <ul>
+          <li data-action="summon">Beschwören</li>
+          <li data-action="set-horizontal">Setzen-H</li>
+          <li data-action="set-vertical">Setzen-V</li>
+          <li data-action="deck">Deck</li>
+          <li data-action="extra">Extra Deck</li>
+          <li data-action="abwerfen">Friedhof</li>
+          <li data-action="verbannen">Verbannen</li>
+        </ul>
+      </div>
+      <!-- Hand contextMenu -->
+      <!-- Feld contextMenu -->
+      <div id="contextMenu-fieldCards">
+        <ul>
+          <li data-action="move-to-other-field" id="moveOption">Bewegen</li>
+          <li data-action="flip">Flip</li>
+          <li data-action="setzen/aufdeck">Setzen/Aufdecken</li>
+          <li data-action="rotate">Drehen</li>
+          <li data-action="move-to-hand">Hand</li>
+          <li data-action="move-to-deck">Deck</li>
+          <li data-action="move-to-extra">Extra Deck</li>
+          <li data-action="move-to-graveyard">Friedhof</li>
+          <li data-action="move-to-banished">Verbannen</li>
+        </ul>
+      </div>
+      <!-- Feld contextMenu -->
+      <!-- in deck contextMenu -->
+      <div id="contextMenu-inDeckModal" class="context-menu">
+        <ul>
+          <li data-action="summon">Beschwören</li>
+          <li data-action="set-horizontal">Setzen-H</li>
+          <li data-action="set-vertical">Setzen-V</li>
+          <li data-action="move-to-hand">Hand</li>
+          <li data-action="move-to-extra">Extra Deck</li>
+          <li data-action="move-to-graveyard">Friedhof</li>
+          <li data-action="move-to-banished">Verbannen</li>
+        </ul>
+      </div>
+      <!-- in deck contextMenu -->
+      <div id="contextMenu-onDeck">
+        <ul>
+          <li data-action="ziehen">Ziehen</li>
+          <li data-action="millen">Millen</li>
+          <li data-action="mischen">Deck mischen</li>
+        </ul>
+      </div>
+      <div id="contextMenu-inExtraDeckModal" class="context-menu">
+        <ul>
+          <li data-action="summon">Beschwören</li>
+          <li data-action="set-horizontal">Setzen-H</li>
+          <li data-action="set-vertical">Setzen-V</li>
+          <li data-action="move-to-hand">Hand</li>
+          <li data-action="move-to-deck">Deck</li>
+          <li data-action="move-to-graveyard">Friedhof</li>
+          <li data-action="move-to-banished">Verbannen</li>
+        </ul>
+      </div>
+      <div id="contextMenu-inFriedhofModal" class="context-menu">
+        <ul>
+          <li data-action="summon">Beschwören</li>
+          <li data-action="set-horizontal">Setzen-H</li>
+          <li data-action="set-vertical">Setzen-V</li>
+          <li data-action="move-to-hand">Hand</li>
+          <li data-action="move-to-deck">Deck</li>
+          <li data-action="move-to-extra">Extra Deck</li>
+          <li data-action="move-to-banished">Verbannen</li>
+        </ul>
+      </div>
+      <div id="contextMenu-inbanishedModal" class="context-menu">
+        <ul>
+          <li data-action="summon">Beschwören</li>
+          <li data-action="set-horizontal">Setzen-H</li>
+          <li data-action="set-vertical">Setzen-V</li>
+          <li data-action="move-to-hand">Hand</li>
+          <li data-action="move-to-deck">Deck</li>
+          <li data-action="move-to-extra">Extra Deck</li>
+          <li data-action="move-to-graveyard">Friedhof</li>
+        </ul>
+      </div>
+    </div>
+    <script type="module" src="./JS/deckSelection.js"></script>
+  </body>
+</html>

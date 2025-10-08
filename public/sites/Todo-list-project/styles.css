@@ -1,0 +1,684 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+
+/* Neon Glow Effekt */
+@keyframes glow {
+  0% {
+    box-shadow: 0px 0px 10px rgba(0, 60, 255, 0.6);
+  }
+  50% {
+    box-shadow: 0px 0px 20px rgba(89, 0, 255, 1);
+  }
+  100% {
+    box-shadow: 0px 0px 10px rgba(132, 0, 255, 0.6);
+  }
+}
+@keyframes glow-yellow {
+  0% {
+    box-shadow: none;
+  }
+  100% {
+    box-shadow: #fff 0 -1px 4px, #ff0 0 -2px 10px, #ffd900 0 -10px 20px,
+      rgb(255, 230, 0) 0 -18px 40px, 5px 5px 15px 5px rgba(0, 0, 0, 0);
+  }
+}
+
+@keyframes glow-green {
+  0% {
+    box-shadow: none;
+  }
+  100% {
+    box-shadow: #fff 0 -1px 4px, rgb(94, 255, 0) 0 -2px 10px,
+      #09ff00 0 -10px 20px, rgb(0, 112, 34) 0 -18px 40px,
+      5px 5px 15px 5px rgba(0, 0, 0, 0);
+  }
+}
+
+@keyframes glow-red {
+  0% {
+    box-shadow: none;
+  }
+  100% {
+    box-shadow: #fff 0 -1px 4px, rgb(255, 0, 157) 0 -2px 10px,
+      #ff0062 0 -10px 20px, red 0 -18px 40px, 5px 5px 15px 5px rgba(0, 0, 0, 0);
+  }
+}
+@keyframes glow-purple {
+  0% {
+    box-shadow: none;
+  }
+  100% {
+    box-shadow: #fff 0 -1px 4px, rgb(247, 0, 255) 0 -2px 10px,
+      #ae00ff 0 -10px 20px, rgb(119, 0, 255) 0 -18px 40px,
+      5px 5px 15px 5px rgba(0, 0, 0, 0);
+  }
+}
+
+body {
+  background: url(./pictures/5073414.jpg) no-repeat fixed center/cover;
+}
+/* ================================ header start ========================================= */
+
+.navParent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  color: black;
+  font-size: 4rem;
+  margin-top: 100px;
+  margin-bottom: 10px;
+}
+
+/* ================================ input feld anfang ========================================= */
+.custom-input {
+  width: 300px;
+  padding: 12px 18px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.3s ease;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  background-color: #bebef7;
+  color: rgb(0, 0, 0);
+  margin-bottom: 20px;
+}
+/* ================================ input feld ende ========================================= */
+/* ================================ button anfang ========================================= */
+.modern-button {
+  background: linear-gradient(135deg, rgb(0, 60, 255), rgb(132, 0, 255));
+  border: none;
+  padding: 10px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0px 4px 10px rgba(143, 95, 255, 0.4);
+}
+
+.modern-button:hover {
+  animation: glow 1s infinite alternate;
+  transform: translateY(-2px);
+}
+
+/* 3D-Push Effekt */
+.modern-button:active {
+  transform: scale(0.95);
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.2);
+}
+/* der kleine plus button */
+.hinzufügen {
+  font-size: 1.5rem;
+  padding: 15px 20px;
+  margin-left: 5px;
+}
+/* ================================ button ende ========================================= */
+/* ================================ burger start ========================================= */
+
+.burger {
+  position: fixed;
+  top: 70px;
+  left: 10px;
+  font-size: 2rem;
+  border: 3px solid white;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  padding: 0 8px 4px 8px;
+  box-shadow: #fff 0px 0px 5px, #fff 0px 0px 10px, #fff 0px 0px 5px,
+    #fff12d 0px 0px 10px, #532dff 0px 0px 10px, #fff12d 0px 0px 10px,
+    #fff12d 0px 0px 5px, #532dff 0px 0px 5px;
+}
+
+.burger:hover {
+  text-shadow: #fff 0px 0px 5px, #fff 0px 0px 10px, #fff 0px 0px 15px,
+    #532dff 0px 0px 20px, #532dff 0px 0px 30px, #532dff 0px 0px 40px,
+    #532dff 0px 0px 50px, #532dff 0px 0px 75px;
+  cursor: pointer;
+}
+/* ================================ burger end ========================================= */
+/* ================================ coin counter start ========================================= */
+
+.coin-counter {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background-color: rgba(255, 255, 255, 0);
+  border: 2px solid rgb(218, 199, 32);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: goldenrod;
+  box-shadow: #fff 0px 0px 5px, #fff 0px 0px 10px, #fff 0px 0px 5px,
+    #fff12d 0px 0px 10px, #532dff 0px 0px 10px, #fff12d 0px 0px 10px,
+    #fff12d 0px 0px 5px, #532dff 0px 0px 5px;
+  z-index: 1000;
+}
+/* ================================ coin counter end ========================================= */
+/* ================================ progress section start ========================================= */
+
+.progress-section progress {
+  margin-bottom: 40px;
+  margin-top: 20px;
+}
+/* ================================ progress-counter start ========================================= */
+
+.progress-section label {
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  text-shadow: #fff 0px 0px 5px, #fff 0px 0px 10px, #fff 0px 0px 15px,
+    #532dff 0px 0px 20px, #532dff 0px 0px 30px, #532dff 0px 0px 40px,
+    #532dff 0px 0px 50px, #532dff 0px 0px 75px;
+}
+/* ================================ progress-counter end ========================================= */
+
+h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+h1,
+h2 {
+  text-shadow: #fff 0px 0px 5px, #fff 0px 0px 10px, #fff 0px 0px 15px,
+    #532dff 0px 0px 20px, #532dff 0px 0px 30px, #532dff 0px 0px 40px,
+    #532dff 0px 0px 50px, #532dff 0px 0px 75px;
+}
+
+.progress-section {
+  width: 80%;
+  margin: 20px auto;
+  text-align: center;
+  font-size: 1.2rem;
+  color: white;
+  text-shadow: 0 0 5px #000;
+}
+/* ================================ progressbar start ========================================= */
+
+#todoProgress {
+  width: 100%;
+  height: 25px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #ccc;
+  accent-color: #532dff;
+  box-shadow: 0 0 10px rgba(132, 0, 255, 0.6);
+  text-shadow: #fff 0px 0px 5px, #fff 0px 0px 10px, #fff 0px 0px 15px,
+    #532dff 0px 0px 20px, #532dff 0px 0px 30px, #532dff 0px 0px 40px,
+    #532dff 0px 0px 50px, #532dff 0px 0px 75px;
+}
+
+/* Style für Fortschrittsbalken */
+progress#todoProgress {
+  width: 100%;
+  height: 20px;
+  border: 1px solid #ffffff;
+  border-radius: 10px;
+  background-color: #eee;
+  overflow: hidden;
+  appearance: none; /* entfernt Standard-Stil */
+}
+
+progress#todoProgress::-webkit-progress-value {
+  background-color: #007400; /* GRÜN */
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+/* Firefox */
+progress#todoProgress::-moz-progress-bar {
+  background-color: #4caf81; /* GRÜN */
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+/* ================================ progressbar end ========================================= */
+/* ================================ progress section end ========================================= */
+/* ================================ main section start ========================================= */
+
+.mainParent {
+  display: flex;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+}
+/* ================================ main container start ========================================= */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 800px;
+  flex-wrap: wrap;
+}
+
+.todo-container {
+  margin: 20px auto;
+  min-width: 300px;
+  max-width: 700px;
+  width: calc(100% - 100px);
+  height: 300px;
+  background-color: #49494957;
+  padding: 20px;
+  border-radius: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ================================================================= main container scrollbar start ================================================================= */
+.todo-container::-webkit-scrollbar {
+  width: 10px; /* Breite der Scrollbar */
+}
+
+.todo-container::-webkit-scrollbar-track {
+  background: #f0f0f0; /* Hintergrund der Scrollbar-Spur */
+  border-radius: 10px;
+}
+
+.todo-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, rgb(0, 60, 255), rgb(132, 0, 255));
+  border-radius: 10px;
+}
+
+.todo-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 60, 255, 0.555),
+    rgb(132, 0, 255, 0.555)
+  );
+}
+
+.todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.todo-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #a2aff7;
+  margin-bottom: 12px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  transition: background-color 0.2s ease;
+  width: 350px;
+}
+
+.todo-list li:hover {
+  background-color: #d1d7fd;
+}
+
+.todo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  flex: 1;
+  word-break: break-word;
+}
+
+.todo-list label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  width: 100%;
+}
+/* ================================================================= main container scrollbar end ================================================================= */
+/* ================================================================= main container Questboard color start ================================================================= */
+.container-blue {
+  box-shadow: 0px 10px 10px rgb(0, 44, 238);
+}
+/* ================================================================= main container Questboard color end ================================================================= */
+/* ================================================================= main container in Progress color start ================================================================= */
+.container-green {
+  box-shadow: 0px 10px 10px rgb(0, 238, 40);
+}
+/* ================================================================= main container in Progress color end ================================================================= */
+/* ================================================================= main container Done color start ================================================================= */
+.container-red {
+  box-shadow: 0px 10px 10px rgb(255, 0, 0);
+}
+/* ================================================================= main container Done color end ================================================================= */
+/* ================================================================= main container mini-button start ================================================================= */
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  margin-left: 8px;
+}
+
+.mini-button {
+  background: linear-gradient(135deg, rgb(0, 60, 255), rgb(132, 0, 255));
+  border: none;
+  padding: 7px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0px 4px 10px rgba(143, 95, 255, 0.4);
+}
+
+.mini-yellow:hover {
+  animation: glow-yellow 1s infinite alternate;
+  transform: translateY(-2px);
+}
+
+.mini-red:hover {
+  animation: glow-red 1s infinite alternate;
+  transform: translateY(-2px);
+}
+
+.mini-green:hover {
+  animation: glow-green 1s infinite alternate;
+  transform: translateY(-2px);
+}
+
+.mini-purple:hover {
+  animation: glow-purple 1s infinite alternate;
+  transform: translateY(-2px);
+}
+/* ================================================================= main container mini-button end ================================================================= */
+/* ================================================================= main container delete button start ================================================================= */
+.deleteBtn {
+  display: flex;
+  justify-content: center;
+}
+
+.deleteAllTodos {
+  font-weight: bold;
+  font-size: 2rem;
+}
+/* ================================================================= main container delete button end ================================================================= */
+/* ================================================================= main container end ================================================================= */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& */
+/* ================================================================= big Rewardbox start ================================================================= */
+.rewards-section {
+  margin: 100px auto 50px auto;
+  padding: 20px;
+  background-color: #49494957;
+  text-align: center;
+  border-radius: 10px;
+  min-width: 450px;
+  max-width: 1600px;
+  height: 450px;
+  width: calc(100% - 100px);
+  box-sizing: border-box;
+  box-shadow: 0px 10px 10px goldenrod;
+}
+/* =================================================================  Rewardbox headline start ================================================================= */
+.rewards-section h2 {
+  font-size: 2rem;
+  color: black;
+  margin-bottom: 20px;
+}
+/* =================================================================  Rewardbox headline end ================================================================= */
+/* =================================================================  Rewardbox input-text-button start ================================================================= */
+/* =================================================================  Rewardbox input-text start ================================================================= */
+
+.reward-input {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.reward-input input[type="text"] {
+  width: 300px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.3s ease;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  background-color: rgb(218, 165, 32);
+  color: black;
+  margin-bottom: 20px;
+}
+
+.reward-input input[type="number"] {
+  width: 80px;
+  padding: 12px 18px;
+  font-size: 1rem;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.3s ease;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  background-color: rgb(218, 165, 32);
+  color: black;
+  margin-bottom: 20px;
+}
+/* =================================================================  Rewardbox input-text start ================================================================= */
+/* ================================================================= Reward button start ================================================================= */
+
+.reward-input button {
+  height: 45px;
+  background: linear-gradient(rgb(73, 73, 73), rgb(180, 180, 180));
+  border: none;
+  padding: 10px 24px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: rgb(0, 0, 0);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0px 8px 10px rgb(218, 165, 32), 0px -4px 10px rgb(218, 165, 32),
+    6px 0px 10px rgb(218, 165, 32), -6px 0px 10px rgb(218, 165, 32);
+}
+
+.reward-input button:hover {
+  text-shadow: #fff 0px 0px 5px, #fff 0px 0px 10px, #fff 0px 0px 15px,
+    #532dff 0px 0px 20px, #532dff 0px 0px 30px, #532dff 0px 0px 40px,
+    #532dff 0px 0px 50px, #532dff 0px 0px 75px;
+}
+/* ================================================================= Reward button end ================================================================= */
+/* =================================================================  Rewardbox input-text-button end ================================================================= */
+/* ================================================================= small Rewardbox start ================================================================= */
+
+.rewards-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px;
+  height: 200px;
+  border: none;
+  border-radius: 10px;
+  background-color: #49494998;
+}
+
+#rewardsBoard {
+  overflow-y: auto;
+  border: none;
+  padding-right: 10px;
+}
+
+#rewardsBoard::-webkit-scrollbar {
+  width: 6px;
+}
+
+#rewardsBoard::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+/* ================================================================= Reward Item start ================================================================= */
+
+.reward-item {
+  display: flex;
+  justify-content: space-between;
+  width: 300px;
+  height: fit-content;
+  font-weight: bold;
+  font-size: 1.5rem;
+  align-items: center;
+  background-color: rgba(218, 165, 32, 0.473);
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: black;
+  margin-bottom: 8px;
+  border: none;
+}
+
+/* ================================================================= Reward Item coin-counter start ================================================================= */
+
+.reward-cost {
+  color: rgb(0, 0, 0);
+  font-size: 1.5rem;
+  margin-left: 10px;
+  font-weight: bold;
+  text-shadow: #fff 0px 0px 5px, #fff 0px 0px 10px, #fff 0px 0px 15px,
+    gold 0px 0px 20px, gold 0px 0px 30px, gold 0px 0px 40px;
+}
+/* ================================================================= Reward Item coin-counter end ================================================================= */
+/* ================================================================= Reward Item end ================================================================= */
+/* ================================================================= small Rewardbox end ================================================================= */
+/* ================================================================= big Rewardbox end ================================================================= */
+/* &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& */
+/* ================================ side menu start ========================================= */
+.reward-in-sidebar {
+  width: 200px;
+  margin-left: 10px;
+}
+
+.sideMenu {
+  position: fixed;
+  top: 0;
+  left: -250px;
+  width: 250px;
+  height: 100%;
+  background-color: #333333;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding-top: 60px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+.sideMenu a {
+  padding: 15px 20px;
+  text-decoration: none;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.sideMenu a:hover {
+  background-color: #444;
+}
+
+.sideMenu.open {
+  left: 0;
+}
+
+.sideMenu h2 {
+  margin: 0 0 1rem 0;
+}
+
+#sideMenu ul {
+  flex: 1;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 80vh;
+}
+
+#sideMenu .modern-button.deleteAllRewards {
+  margin: 2rem 2rem 5rem 2rem;
+  padding: 0.5rem 1rem;
+  font-size: 1.2rem;
+}
+
+#sideMenu ul::-webkit-scrollbar {
+  width: 6px;
+}
+
+#sideMenu ul::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+#sideMenu ul::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+#sideMenu h2 {
+  margin-top: 0;
+}
+/* ================================ side menu end ========================================= */
+/* ================================ coin popup start ========================================= */
+
+@keyframes progressGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px 2px gold;
+  }
+  50% {
+    box-shadow: 0 0 15px 6px orange;
+  }
+}
+
+.progress-glow {
+  animation: progressGlow 0.8s ease-in-out 3;
+}
+
+#progressWrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.coin-popup {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  color: gold;
+  font-weight: bold;
+  font-size: 2.5rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1000;
+  transition: opacity 0.5s ease;
+}
+
+.coin-popup.show {
+  opacity: 1;
+  animation: popupMove 1.5s forwards;
+}
+
+@keyframes popupMove {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -90%) scale(1.4);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -150%) scale(1);
+    opacity: 0;
+  }
+}
+/* ================================ coin popup end ========================================= */
+
